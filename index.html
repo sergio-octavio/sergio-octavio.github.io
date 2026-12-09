@@ -1,721 +1,529 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sergio Octavio Mancebo | Portfolio Dinámico</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <style>
-        :root {
-            --primary: #f59e0b;
-            --secondary: #fbbf24;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio Octavio Mancebo · AI Engineer</title>
+<meta name="description" content="Sergio Octavio Mancebo, AI Engineer en Madrid. Agentes de IA y LLMs en producción, MCP y seguridad de agentes. IA aplicada en Octavio Bikes desde 2020 y backend de banca en NTT DATA e ING.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Sergio Octavio Mancebo · AI Engineer">
+<meta property="og:description" content="Agentes de IA y LLMs en producción · MCP · Seguridad de agentes · Madrid">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sergio-octavio.github.io/">
+<meta property="og:image" content="https://sergio-octavio.github.io/images/foto-sergio.jpg">
+<link rel="preload" as="image" href="images/foto-sergio.jpg">
+<style>
+  :root{
+    --bg:#0a0a0a; --surface:#111111; --panel:#181818; --panel2:#1f1f1f;
+    --line:#2b2b2b; --line2:#3a3a3a;
+    /* a11y: bordes de controles con ≥3:1 frente al fondo (WCAG 1.4.11) */
+    --control:#7a7a7a;
+    /* a11y: texto secundario de #8c8c8c (4.9:1) a #9a9a9a (≥5.8:1 en todos los paneles) */
+    --ink:#ededed; --muted:#9a9a9a; --acc:#ff9f7f; --acc-ink:#1a0d07; --acc2:#d9d9d9;
+    --err:#ff8a8a; --ok:#8fe3a8;
+    --radius:2px; --max:1100px; --nav-h:58px;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg) var(--grain);color:var(--ink);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--acc);color:var(--acc-ink)}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  /* a11y: enlaces dentro de texto subrayados para no depender solo del color (WCAG 1.4.1) */
+  p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 
-        body {
-            overflow-x: hidden;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            color: #000;
-            /* Texto principal en negro */
-        }
+  /* ---------- a11y: utilidades ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus{outline:none}
+  /* foco visible (2.4.7) y que nunca quede tapado por la barra fija (2.4.11) */
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px;scroll-margin-top:calc(var(--nav-h) + 16px);scroll-margin-bottom:24px}
+  .skip{position:absolute;left:12px;top:-100px;z-index:100;padding:12px 18px;background:var(--acc);color:var(--acc-ink);font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:var(--radius)}
+  .skip:focus{top:12px;text-decoration:none}
+  ul[role="list"],ol{list-style:none}
 
-        /* Efecto partículas */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
+  /* raised panel recipe */
+  .fcard,.stat,.proj,.sgroup,.form{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 0 rgba(0,0,0,.6),0 12px 28px -14px rgba(0,0,0,.8)}
 
-        /* Efecto cursor personalizado */
-        .cursor {
-            width: 30px;
-            height: 30px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            position: absolute;
-            pointer-events: none;
-            mix-blend-mode: difference;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
-        }
+  /* mono uppercase UI details */
+  .tag,.kicker,.badge,.chip,.btn,.nav-list a,.brand,.when,.ico,.legend,.status,.stat span,footer,.menu-btn,label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
 
-        .cursor.active {
-            width: 60px;
-            height: 60px;
-            background: rgba(245, 158, 11, 0.3);
-        }
+  /* nav */
+  .site-header{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92) var(--grain);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-h);position:relative}
+  .brand{font-weight:700;color:var(--ink);font-size:13px;padding:10px 0}
+  .brand:hover{text-decoration:none}
+  .brand span{color:var(--acc)}
+  .nav-list{display:flex;gap:18px;list-style:none}
+  /* a11y: objetivos táctiles ≥24px (2.5.8); aquí 40px */
+  .nav-list a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;color:var(--muted);font-size:12px}
+  .nav-list a:hover,.nav-list a[aria-current]{color:var(--acc);text-decoration:none}
+  .nav-list a[aria-current]{box-shadow:inset 0 -2px 0 var(--acc)}
+  .menu-btn{display:none;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 12px;background:var(--panel);color:var(--ink);border:1px solid var(--control);border-radius:var(--radius);font-size:12px;cursor:pointer}
+  .menu-btn .bars{display:inline-block;width:16px;height:2px;background:currentColor;position:relative}
+  .menu-btn .bars:before,.menu-btn .bars:after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor}
+  .menu-btn .bars:before{top:-5px}.menu-btn .bars:after{top:5px}
 
-        /* Animaciones personalizadas */
-        @keyframes float {
+  /* hero */
+  .hero{padding:96px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+  .tag{font-size:12px;color:var(--acc);margin-bottom:18px}
+  .tag:before{content:"";display:inline-block;width:22px;height:1px;background:var(--acc);vertical-align:middle;margin-right:10px}
+  h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin-bottom:14px}
+  .role{font-size:clamp(18px,2.2vw,22px);color:var(--ink);font-weight:500;margin-bottom:20px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:32px}
+  .lead b,.intro b{color:var(--ink);font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 18px;border-radius:var(--radius);font-weight:600;font-size:12px;border:1px solid var(--control);color:var(--ink);background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .15s,color .15s,background .15s;cursor:pointer;overflow-wrap:anywhere}
+  .btn:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+  .btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:0 0 0 1px rgba(255,159,127,.25),0 8px 24px -8px rgba(255,159,127,.55)}
+  .btn.primary:hover{background:#ffb79c;color:var(--acc-ink)}
+  .btn.primary:after{content:"→";content:"→" / ""}
+  .btn[aria-disabled="true"]{opacity:.7;cursor:progress}
+  .avatar{width:220px;height:220px;border-radius:var(--radius);object-fit:cover;border:1px solid var(--line2);filter:grayscale(.15) contrast(1.05);box-shadow:8px 8px 0 -1px var(--acc)}
+  .status{margin-top:22px;font-size:11.5px;color:var(--muted)}
+  .status i{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:10px;vertical-align:1px;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
 
-            0%,
-            100% {
-                transform: translateY(0);
-            }
+  /* sections */
+  section{padding:80px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;color:var(--acc);margin-bottom:12px}
+  /* corchetes decorativos con texto alternativo vacío: no se leen */
+  .kicker:before{content:"[ ";content:"[ " / "";color:var(--muted)} .kicker:after{content:" ]";content:" ]" / "";color:var(--muted)}
+  h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;font-weight:700;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:40px}
 
-            50% {
-                transform: translateY(-20px);
-            }
-        }
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .stat{padding:22px}
+  .stat b{display:block;font-family:var(--mono);font-size:30px;color:var(--acc);line-height:1.1;margin-bottom:8px;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:11.5px}
 
-        @keyframes pulse {
+  .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fcard{padding:26px}
+  .fcard h3{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+  .fcard p{color:var(--muted);font-size:15px}
+  .fcard .ico{color:var(--acc);font-size:11.5px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line2)}
 
-            0%,
-            100% {
-                transform: scale(1);
-            }
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .proj{padding:28px;display:flex;flex-direction:column;position:relative}
+  .proj.feature{grid-column:1/-1;border-color:rgba(255,159,127,.45)}
+  .proj.feature:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--acc)}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .proj h3{font-size:20px;letter-spacing:-.015em}
+  .badge{font-size:11px;padding:4px 8px;border-radius:var(--radius);border:1px solid var(--line2);color:var(--muted);white-space:nowrap;background:var(--surface)}
+  .badge.live{color:var(--acc-ink);background:var(--acc);border-color:var(--acc)}
+  .badge.wip{color:var(--acc);border-color:rgba(255,159,127,.55)}
+  .proj p{color:var(--muted);font-size:15px;margin-bottom:12px}
+  .proj .points{color:var(--muted);font-size:15px;margin:0 0 16px 0}
+  .proj .points li{margin-bottom:5px;padding-left:18px;position:relative}
+  .proj .points li:before{content:"›";content:"›" / "";position:absolute;left:2px;color:var(--acc);font-family:var(--mono)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .chip{font-size:11px;padding:5px 8px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--acc2)}
+  .proj .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+  .proj .links a{display:inline-flex;align-items:center;min-height:32px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 
-            50% {
-                transform: scale(1.05);
-            }
-        }
+  .timeline{position:relative;margin-left:6px}
+  .timeline:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line2)}
+  .tl{position:relative;padding:0 0 32px 34px}
+  .tl:before{content:"";position:absolute;left:-5px;top:7px;width:11px;height:11px;background:var(--acc);border:1px solid var(--acc)}
+  .tl.work:before{background:var(--bg);border-color:var(--acc2)}
+  .tl .when{font-size:11.5px;color:var(--acc)}
+  .tl.work .when{color:var(--muted)}
+  .tl h3{font-size:18px;margin:4px 0 4px;letter-spacing:-.01em}
+  .tl p{color:var(--muted);font-size:15px;max-width:760px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:11.5px;color:var(--muted);margin-bottom:30px}
+  .legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--acc);vertical-align:0}
+  .legend span.w:before{background:transparent;border:1px solid var(--acc2)}
 
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
+  .stack{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .sgroup{padding:24px}
+  .sgroup h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:14px}
 
-        .pulse:hover {
-            animation: pulse 1.5s infinite;
-        }
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .edu h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:10px}
+  .edu ul{list-style:none;border-top:1px solid var(--line)}
+  .edu li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14.5px}
+  .edu li b{color:var(--ink);font-weight:600;display:block;font-size:15.5px}
 
-        /* Efecto neón con texto negro y bordes amarillos */
-        .neon-text {
-            color: #000;
-            text-shadow:
-                0 0 5px var(--primary),
-                0 0 10px var(--primary),
-                0 0 15px var(--primary),
-                0 0 20px var(--primary);
-        }
+  /* contacto */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .contact .intro{margin-bottom:28px}
+  .form{padding:28px;display:grid;gap:18px}
+  .field{display:grid;gap:8px}
+  label{font-size:12px;color:var(--ink)}
+  .req{color:var(--acc)}
+  .hint{font-size:13px;color:var(--muted)}
+  label .hint{font-size:11px}
+  input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:var(--radius);padding:12px 14px;min-height:44px;width:100%}
+  textarea{min-height:140px;resize:vertical}
+  input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+  /* error: color + grosor de borde + icono + texto (no solo color, 1.4.1) */
+  [aria-invalid="true"]{border-color:var(--err);border-width:2px}
+  .error{font-size:13.5px;color:var(--err);display:flex;gap:6px;align-items:baseline}
+  .error:empty{display:none}
+  .error:before{content:"✕";content:"✕" / "";font-weight:700}
+  .form-status{font-size:14.5px;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--line2)}
+  .form-status:empty{display:none}
+  .form-status.ok{color:var(--ok);border-color:var(--ok)}
+  .form-status.ko{color:var(--err);border-color:var(--err)}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 
-        /* Efecto vidrio mejorado */
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #000;
-        }
+  footer{padding:30px 0;color:var(--muted);font-size:11.5px;text-align:center}
+  .other{color:var(--muted);font-size:14px;margin-top:24px}
 
-        /* Scroll personalizado */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
+  @media (max-width:860px){
+    .menu-btn{display:inline-flex}
+    .nav-list{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 28px 16px;background:rgba(10,10,10,.98);border-bottom:1px solid var(--line)}
+    .nav-list.open{display:flex}
+    .nav-list a{min-height:48px;width:100%;font-size:13px;border-bottom:1px solid var(--line)}
+    .hero{padding:64px 0 56px}
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .avatar{width:150px;height:150px;order:-1}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .focus,.projects,.stack,.edu,.contact .wrap{grid-template-columns:1fr}
+  }
+  /* reflow a 320px / zoom 400% (1.4.10) */
+  @media (max-width:420px){ .wrap{padding:0 18px} .stats{grid-template-columns:1fr} .proj .top{flex-wrap:wrap} }
 
-        ::-webkit-scrollbar-track {
-            background: #fef3c7;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 5px;
-        }
-    </style>
+  /* a11y: movimiento reducido (2.3.3) */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+  /* a11y: modo de alto contraste de Windows */
+  @media (forced-colors:active){
+    .btn,.chip,.badge,input,textarea,.menu-btn{border:1px solid CanvasText}
+    .tl:before,.status i,.legend span:before{forced-color-adjust:none}
+  }
+</style>
 </head>
+<body>
 
-<body class="bg-gradient-to-br from-yellow-400 to-amber-500 min-h-screen relative overflow-x-hidden">
-    <!-- Efecto partículas -->
-    <div id="particles-js"></div>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-    <!-- Cursor personalizado -->
-    <div class="cursor"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio">sergio<span>.</span>octavio<span class="sr-only"> — inicio</span></a>
+    <nav aria-label="Principal">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bars" aria-hidden="true"></span>Menú</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#enfoque">Enfoque</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <!-- Contenido principal -->
-    <main class="container mx-auto px-4 py-12 relative z-10">
-        <!-- Sección hero -->
-        <section class="min-h-screen flex flex-col items-center justify-center text-center">
-            <div class="glass rounded-3xl p-8 md:p-12 shadow-2xl transform transition-all duration-500 hover:shadow-xl">
-                <!-- Avatar con efecto flotante -->
-                <div class="relative mx-auto w-40 h-40 mb-8 group">
-                    <img src="images/foto.jpg" alt="Sergio Octavio Mancebo"
-                        class="w-full h-full rounded-full object-cover border-4 border-white shadow-xl floating">
-                    <div
-                        class="absolute inset-0 rounded-full border-4 border-transparent group-hover:border-yellow-300 transition-all duration-500">
-                    </div>
-                    <div
-                        class="absolute -inset-2 rounded-full bg-yellow-400 opacity-0 group-hover:opacity-40 blur-md transition-all duration-500">
-                    </div>
-                </div>
+<main id="main" tabindex="-1">
 
-                <!-- Título con efecto neón (texto negro con borde amarillo) -->
-                <h1 class="text-5xl md:text-6xl font-extrabold mb-4  animate__animated animate__fadeInDown">
-                    Sergio Octavio Mancebo
-                </h1>
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <p class="tag"><span aria-hidden="true">// </span><span lang="en">AI Engineer</span> · Madrid</p>
+      <h1 id="hero-title">Sergio Octavio Mancebo</h1>
+      <p class="role">Agentes de IA y LLMs en producción · MCP · Seguridad de agentes</p>
+      <p class="lead">Desde 2020 aplico cada generación de IA a un negocio real, <b>Octavio Bikes</b>, el taller que fundé: de GPT-3 y Copilot a RAG y, hoy, <b>agentes en producción</b> con MCP, n8n y modelos locales. Lo combino con backend de banca en <b>NTT DATA</b> e <b>ING</b>, donde un fallo tiene coste real.</p>
+      <div class="btns">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="cv/Sergio_Octavio_Mancebo_CV_IA_ES.pdf" target="_blank" rel="noopener" type="application/pdf">CV (ES)<span class="sr-only">: PDF en español, se abre en una pestaña nueva</span></a>
+        <a class="btn" href="cv/Sergio_Octavio_Mancebo_CV_AI_EN.pdf" target="_blank" rel="noopener" type="application/pdf" hreflang="en">CV (EN)<span class="sr-only">: PDF en inglés, se abre en una pestaña nueva</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/sergiooctavio/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        <a class="btn" href="https://github.com/sergio-octavio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      </div>
+      <p class="status"><i aria-hidden="true"></i>Abierto a nuevos retos como <span lang="en">AI Engineer</span> · Madrid, híbrido o remoto</p>
+    </div>
+    <img class="avatar" src="images/foto-sergio.jpg" width="220" height="220" decoding="async" alt="Retrato de Sergio Octavio Mancebo">
+  </div>
+</section>
 
-                <!-- Subtítulo con efecto máquina de escribir -->
-                <p class="text-xl md:text-2xl font-medium mb-8 typewriter" id="typewriter"></p>
+<section id="enfoque" aria-labelledby="enfoque-title">
+  <div class="wrap">
+    <p class="kicker">Enfoque</p>
+    <h2 id="enfoque-title">Agentes que funcionan fuera de la demo</h2>
+    <p class="intro">Construyo agentes que consultan datos, deciden dentro de reglas claras y ejecutan acciones reales. Mi especialización: que sean <b>seguros, medibles y trazables</b>.</p>
+    <ul class="focus" role="list">
+      <li class="fcard">
+        <p class="ico" aria-hidden="true">01 / agentes</p>
+        <h3>Agentes en producción</h3>
+        <p>Tool calling, tareas de varios pasos y paso a humano cuando hace falta. Orquestados con n8n y Hermes Agent sobre datos reales.</p>
+      </li>
+      <li class="fcard">
+        <p class="ico" aria-hidden="true">02 / mcp</p>
+        <h3>MCP e integración</h3>
+        <p>Herramientas expuestas una vez con <span lang="en">Model Context Protocol</span> y reutilizables por cualquier agente: CRM, Supabase, WhatsApp Business.</p>
+      </li>
+      <li class="fcard">
+        <p class="ico" aria-hidden="true">03 / seguridad</p>
+        <h3>Seguridad de agentes</h3>
+        <p>Mínimo privilegio, defensa ante <span lang="en">prompt injection</span>, aprobación humana en acciones irreversibles y logs de cada paso. Formación en ciberseguridad desde 2018.</p>
+      </li>
+    </ul>
+    <h3 class="sr-only">Algunas cifras</h3>
+    <ul class="stats" role="list">
+      <li class="stat"><b>2020</b> <span>aplicando IA en un negocio real</span></li>
+      <li class="stat"><b>3</b> <span>generaciones de IA en producción</span></li>
+      <li class="stat"><b>2</b> <span>bancos: NTT DATA (Sabadell) e ING</span></li>
+      <li class="stat"><b><span aria-hidden="true">9/10</span><span class="sr-only">9 sobre 10</span></b> <span>TFG Cyclist Connect</span></li>
+    </ul>
+  </div>
+</section>
 
-                <!-- Redes sociales con efecto hover 3D -->
-                <div class="flex justify-center space-x-6 mb-12">
-                    <a href="https://www.instagram.com/sergio.octavio/" target="_blank"
-                        class="social-btn instagram transform transition-all duration-300 hover:-translate-y-2 hover:scale-110">
-                        <i class="fab fa-instagram text-3xl text-gray-900 hover:text-amber-600"></i>
-                    </a>
-                    <a href="https://x.com/SergioOctaviooo" target="_blank"
-                        class="social-btn twitter transform transition-all duration-300 hover:-translate-y-2 hover:scale-110">
-                        <i class="fab fa-twitter text-3xl text-gray-900 hover:text-amber-600"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/sergiooctavio/" target="_blank"
-                        class="social-btn linkedin transform transition-all duration-300 hover:-translate-y-2 hover:scale-110">
-                        <i class="fab fa-linkedin-in text-3xl text-gray-900 hover:text-amber-600"></i>
-                    </a>
-                    <a href="https://github.com/sergio-octavio" target="_blank"
-                        class="social-btn github transform transition-all duration-300 hover:-translate-y-2 hover:scale-110">
-                        <i class="fab fa-github text-3xl text-gray-900 hover:text-amber-600"></i>
-                    </a>
-                </div>
+<section id="proyectos" aria-labelledby="proyectos-title">
+  <div class="wrap">
+    <p class="kicker">Proyectos</p>
+    <h2 id="proyectos-title">Lo que he construido</h2>
+    <p class="intro">Casos reales, con el stack de cada uno.</p>
+    <div class="projects">
 
-                <!-- Botón CTA con efecto -->
-                <a href="#projects"
-                    class="inline-block bg-gray-900 text-amber-400 font-bold px-8 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl hover:bg-black pulse">
-                    Mis Proyectos <i class="fas fa-arrow-down ml-2"></i>
-                </a>
-            </div>
+      <article class="proj feature" aria-labelledby="p1">
+        <div class="top"><h3 id="p1">Agentes de IA de Octavio Bikes</h3><span class="badge live"><span class="sr-only">Estado: </span>en producción</span></div>
+        <p>Agentes basados en LLMs que atienden clientes, postventa e incidencias del taller: consultan el CRM y el stock, deciden dentro de reglas definidas y ejecutan acciones.</p>
+        <ul class="points" role="list">
+          <li>Integración con el CRM, Supabase/PostgreSQL y la API de WhatsApp Business mediante APIs y MCP.</li>
+          <li>Modelos locales con Ollama y vLLM en servidores propios para controlar coste y privacidad.</li>
+          <li>Orquestación con n8n y Hermes Agent; desarrollo asistido con Claude Code.</li>
+        </ul>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">LLMs</li><li class="chip">MCP</li><li class="chip">n8n</li><li class="chip">Hermes Agent</li><li class="chip">Ollama</li><li class="chip">vLLM</li><li class="chip">Supabase</li><li class="chip">WhatsApp API</li><li class="chip">Python</li></ul>
+      </article>
 
-            <!-- Flecha indicadora de scroll -->
-            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <i class="fas fa-chevron-down text-gray-900 text-2xl"></i>
-            </div>
-        </section>
+      <article class="proj" aria-labelledby="p2">
+        <div class="top"><h3 id="p2">Plataforma de agentes open source</h3><span class="badge wip"><span class="sr-only">Estado: </span>en desarrollo</span></div>
+        <p>Servidores MCP, evaluación de agentes y observabilidad, construidos sobre el caso real del taller.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">MCP</li><li class="chip">Evals</li><li class="chip">Observabilidad</li><li class="chip">Python</li></ul>
+      </article>
 
-        <!-- Sección de proyectos -->
-        <section id="projects" class="py-20">
-            <h2 class="text-4xl font-bold text-center mb-16 ">Mis Proyectos</h2>
+      <article class="proj" aria-labelledby="p3">
+        <div class="top"><h3 id="p3">Agente de <span lang="en">Computer Use</span></h3><span class="badge wip"><span class="sr-only">Estado: </span>próximamente</span></div>
+        <p>Agente que usa un portal web como una persona: busca piezas, lee precio y stock y lo registra en el CRM. En sandbox, con verificación por paso y aprobación humana.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Computer Use</li><li class="chip">Playwright</li><li class="chip">Docker</li><li class="chip">Seguridad</li></ul>
+      </article>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Proyecto 1 -->
-                <div
-                    class="glass rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 group">
-                    <div class="relative h-48 bg-gray-100 overflow-hidden">
-                        <img src="images/logo_octaviobikes.png" alt="Octavio Bikes"
-                            class="w-full h-full object-contain p-6 transform transition-all duration-700 group-hover:scale-110">
-                        <div
-                            class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <a href="https://octaviobikes.netlify.app/" target="_blank"
-                                class="bg-gray-900 text-amber-400 px-6 py-2 rounded-full font-bold transform transition-all duration-300 hover:scale-110">
-                                VER PROYECTO
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Octavio Bikes</h3>
-                        <p class="text-gray-700">CEO en Octavio Bikes</p>
-                    </div>
-                </div>
+      <article class="proj" aria-labelledby="p4">
+        <div class="top"><h3 id="p4">IA generativa y RAG del taller</h3><span class="badge"><span class="sr-only">Periodo: </span>2023 – 2024</span></div>
+        <p>LLMs de OpenAI y Anthropic (Claude) aplicados a atención al cliente y presupuestos; RAG con LangChain sobre datos y documentación del taller; IA de imagen para marketing.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">RAG</li><li class="chip">LangChain</li><li class="chip">OpenAI</li><li class="chip">Claude</li></ul>
+      </article>
 
-                <!-- Proyecto 2 -->
-                <div
-                    class="glass rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 group">
-                    <div class="relative h-48 bg-gray-100 overflow-hidden">
-                        <img src="images/logo_fitnessoctavio.png" alt="Fitness Octavio"
-                            class="w-full h-full object-contain p-6 transform transition-all duration-700 group-hover:scale-110">
-                        <div
-                            class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <a href="https://fitnessoctavio.com/" target="_blank"
-                                class="bg-gray-900 text-amber-400 px-6 py-2 rounded-full font-bold transform transition-all duration-300 hover:scale-110">
-                                VER PROYECTO
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Fitness Octavio</h3>
-                        <p class="text-gray-700">Entrenador Personal</p>
-                    </div>
-                </div>
+      <article class="proj" aria-labelledby="p5">
+        <div class="top"><h3 id="p5">CRM propio con IA</h3><span class="badge"><span class="sr-only">Periodo: </span>2021 – 2024</span></div>
+        <p>Aplicación en Java para clientes, reparaciones e inventario, desarrollada con GitHub Copilot, con API de GPT-3, chatbot web y modelos de ML clásico integrados.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Java</li><li class="chip">GPT-3</li><li class="chip">Copilot</li><li class="chip">scikit-learn</li><li class="chip">TensorFlow</li></ul>
+      </article>
 
-                <!-- Proyecto 3 -->
-                <div
-                    class="glass rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 group">
-                    <div class="relative h-48 bg-gray-100 overflow-hidden">
-                        <img src="images/logo_siroko.png" alt="Siroko"
-                            class="w-full h-full object-contain p-6 transform transition-all duration-700 group-hover:scale-110">
-                        <div
-                            class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <a href="https://srko.co/octavio" target="_blank"
-                                class="bg-gray-900 text-amber-400 px-6 py-2 rounded-full font-bold transform transition-all duration-300 hover:scale-110">
-                                VER OFERTA
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Siroko</h3>
-                        <p class="text-gray-700">10% de descuento</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <article class="proj" aria-labelledby="p6">
+        <div class="top"><h3 id="p6">Cyclist Connect</h3><span class="badge">TFG · <span aria-hidden="true">9/10</span><span class="sr-only">nota 9 sobre 10</span></span></div>
+        <p>App Android nativa para grupos ciclistas: geolocalización en tiempo real, chat, alertas y botón SOS. Presentada en Founders Live Madrid.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">MVVM</li><li class="chip">Firebase</li><li class="chip">Google Maps API</li></ul>
+      </article>
 
+      <article class="proj" aria-labelledby="p7">
+        <div class="top"><h3 id="p7">Cronómetro múltiple para Android</h3><span class="badge">open source</span></div>
+        <p>App de varios cronómetros simultáneos.</p>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Kotlin</li><li class="chip">Coroutines</li><li class="chip">Jetpack Compose</li><li class="chip">MVVM</li></ul>
+        <div class="links"><a href="https://github.com/sergio-octavio/stopwatch" target="_blank" rel="noopener">Código en GitHub<span aria-hidden="true"> →</span><span class="sr-only"> del cronómetro múltiple (se abre en una pestaña nueva)</span></a></div>
+      </article>
 
-        <!-- Sección de Próximos Proyectos - Añadir después de la sección de proyectos actuales -->
-        <section id="upcoming" class="py-20 bg-yellow-50 bg-opacity-50">
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center mb-16">Próximos Proyectos</h2>
+    </div>
+    <p class="other">Otras webs: <a href="https://octaviobikes.com" target="_blank" rel="noopener">octaviobikes.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a> · <a href="https://fitnessoctavio.com" target="_blank" rel="noopener">fitnessoctavio.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+  </div>
+</section>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <!-- Proyecto 1: Eventos Octavio -->
-                    <div
-                        class="glass rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 group">
-                        <div
-                            class="relative h-48 bg-gradient-to-r from-amber-100 to-yellow-200 overflow-hidden flex items-center justify-center">
-                            <div class="text-center p-6">
-                                <i class="fas fa-calendar-alt text-6xl text-amber-600 mb-4"></i>
-                            </div>
-                            <div
-                                class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6">
-                                <p class="text-white text-center mb-4">Plataforma integral para la organización y
-                                    gestión de
-                                    eventos.</p>
-                                <a href="https://eventosoctavio.com/" target="_blank"
-                                    class="bg-gray-900 text-amber-400 px-6 py-2 rounded-full font-bold transform transition-all duration-300 hover:scale-110">
-                                    VER PROYECTO
-                                </a>
+<section id="trayectoria" aria-labelledby="trayectoria-title">
+  <div class="wrap">
+    <p class="kicker">Trayectoria</p>
+    <h2 id="trayectoria-title">De mecánico a <span lang="en">AI Engineer</span></h2>
+    <!-- Leyenda solo visual: cada hito lleva su categoría en texto para lectores de pantalla -->
+    <div class="legend" aria-hidden="true"><span>IA en Octavio Bikes</span><span class="w">Empleo y formación</span></div>
+    <ol class="timeline">
+      <li class="tl work"><p class="when"><span class="sr-only">Empleo y formación, </span>02/2026 – hoy</p><h3>Ingeniero de Software · NTT DATA</h3><p>Mensajería financiera para Banco Sabadell: responsable del proyecto IPLA, migrando de Swift legacy a IBM Sterling B2B Integrator. Flujos SWIFT MT/MX, Java/BPML, pruebas SIT/UAT y despliegue con paralelo y rollback.</p></li>
+      <li class="tl"><p class="when"><span class="sr-only">IA en Octavio Bikes, </span>2025 – hoy</p><h3>Agentes de IA en producción</h3><p>Agentes con MCP, n8n y Hermes Agent conectados a Supabase y WhatsApp Business; modelos locales con Ollama y vLLM.</p></li>
+      <li class="tl work"><p class="when"><span class="sr-only">Empleo y formación, </span>10/2024 – 05/2025</p><h3>Ingeniero de Software · ING Bank España</h3><p>Microservicios Java y Spring Boot sobre Azure, APIs REST, Kafka, Docker, Kubernetes, CI/CD y Grafana.</p></li>
+      <li class="tl"><p class="when"><span class="sr-only">IA en Octavio Bikes, </span>2023 – 2024</p><h3>IA generativa y RAG</h3><p>ChatGPT/OpenAI y Claude en atención al cliente y presupuestos; RAG con LangChain; IA de imagen para marketing.</p></li>
+      <li class="tl"><p class="when"><span class="sr-only">IA en Octavio Bikes, </span>2021 – 2024</p><h3>CRM propio con IA</h3><p>App Java de clientes, reparaciones e inventario, con Copilot, GPT-3, chatbot y ML clásico.</p></li>
+      <li class="tl"><p class="when"><span class="sr-only">IA en Octavio Bikes, </span>05/2020</p><h3>Fundo Octavio Bikes</h3><p>Mecánico, y a la vez web, SEO, Google Maps, Google Ads y redes para captar clientes en 50 km. La tecnología del taller es mía desde el primer día.</p></li>
+      <li class="tl work"><p class="when"><span class="sr-only">Empleo y formación, </span>2018 – 2026</p><h3>Grado en Ingeniería de Software · URJC</h3><p>TFG Cyclist Connect, calificación 9 sobre 10.</p></li>
+      <li class="tl work"><p class="when"><span class="sr-only">Empleo y formación, </span>09/2015 – 07/2016</p><h3>Técnico de Sistemas y Redes · Tinsa</h3><p>Soporte e infraestructura para toda España, redes y telefonía Cisco, administración de sistemas y seguridad.</p></li>
+    </ol>
+  </div>
+</section>
 
-                            </div>
-                        </div>
-                        <div class="p-6 bg-white bg-opacity-90">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-amber-600">En desarrollo</span>
-                                <span
-                                    class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full">Próximamente</span>
-                            </div>
-                        </div>
-                    </div>
+<section id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <p class="kicker">Stack</p>
+    <h2 id="stack-title">Herramientas con las que trabajo</h2>
+    <div class="stack">
+      <div class="sgroup"><h3 id="s1">IA y LLMs</h3><ul class="chips" role="list" aria-labelledby="s1"><li class="chip">Agentes de IA</li><li class="chip">OpenAI</li><li class="chip">Anthropic Claude</li><li class="chip">RAG</li><li class="chip">LangChain</li><li class="chip">MCP</li><li class="chip">Prompt engineering</li><li class="chip">Ollama</li><li class="chip">vLLM</li><li class="chip">scikit-learn</li><li class="chip">TensorFlow</li></ul></div>
+      <div class="sgroup"><h3 id="s2">Automatización</h3><ul class="chips" role="list" aria-labelledby="s2"><li class="chip">n8n</li><li class="chip">Hermes Agent</li><li class="chip">Claude Code</li><li class="chip">GitHub Copilot</li><li class="chip">WhatsApp Business API</li></ul></div>
+      <div class="sgroup"><h3 id="s3">Lenguajes</h3><ul class="chips" role="list" aria-labelledby="s3"><li class="chip">Python</li><li class="chip">Java</li><li class="chip">Kotlin</li><li class="chip">SQL</li><li class="chip">JavaScript</li><li class="chip">C / C++</li><li class="chip">BPML</li></ul></div>
+      <div class="sgroup"><h3 id="s4">Backend y datos</h3><ul class="chips" role="list" aria-labelledby="s4"><li class="chip">Spring Boot</li><li class="chip">APIs REST</li><li class="chip">Microservicios</li><li class="chip">Apache Kafka</li><li class="chip">PostgreSQL</li><li class="chip">Supabase</li></ul></div>
+      <div class="sgroup"><h3 id="s5">Cloud y DevOps</h3><ul class="chips" role="list" aria-labelledby="s5"><li class="chip">Microsoft Azure</li><li class="chip">Azure DevOps</li><li class="chip">Docker</li><li class="chip">Kubernetes</li><li class="chip">CI/CD</li><li class="chip">Grafana</li><li class="chip">Git</li></ul></div>
+      <div class="sgroup"><h3 id="s6">Seguridad y finanzas</h3><ul class="chips" role="list" aria-labelledby="s6"><li class="chip">Ciberseguridad</li><li class="chip">Seguridad de redes</li><li class="chip">Análisis de vulnerabilidades</li><li class="chip">SWIFT MT/MX</li><li class="chip">IBM Sterling B2B</li></ul></div>
+    </div>
+  </div>
+</section>
 
-                    <!-- Proyecto 2: Cyclist Connect -->
-                    <div
-                        class="glass rounded-xl overflow-hidden shadow-lg transform transition-all duration-500 hover:scale-105 group">
-                        <div
-                            class="relative h-48 bg-gradient-to-r from-blue-50 to-cyan-100 overflow-hidden flex items-center justify-center">
-                            <div class="text-center p-6">
-                                <i class="fas fa-bicycle text-6xl text-blue-500 mb-4"></i>
-                                <!--                            <h3 class="text-2xl font-bold text-gray-900">****** *******</h3>-->
-                            </div>
-                            <div
-                                class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6">
-                                <p class="text-white text-center mb-4">La App del Ciclismo.</p>
-                                <a href="https://www.instagram.com/cyclist.connect/" target="_blank"
-                                    class="bg-gray-900 text-amber-400 px-6 py-2 rounded-full font-bold transform transition-all duration-300 hover:scale-110">
-                                    VER PROYECTO
-                                </a>
-                            </div>
-                        </div>
-                        <div class="p-6 bg-white bg-opacity-90">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-blue-600">En planificación</span>
-                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<section id="formacion" aria-labelledby="formacion-title">
+  <div class="wrap">
+    <p class="kicker">Formación</p>
+    <h2 id="formacion-title">Formación y certificaciones</h2>
+    <div class="edu">
+      <div>
+        <h3 id="e1">Formación académica</h3>
+        <ul aria-labelledby="e1">
+          <li><b>Grado en Ingeniería de Software</b> Universidad Rey Juan Carlos · 2018 – 2026</li>
+          <li><b>Máster en Big Data Solutions Engineer with Oracle</b> Core Networks · 2017 – 2018</li>
+          <li><b>Técnico en Sistemas Microinformáticos y Redes</b> Grado Medio de FP · 2014 – 2016</li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="e2">Certificaciones y cursos</h3>
+        <ul aria-labelledby="e2">
+          <li><b>Implementación de Soluciones Microsoft Azure (100 h, temario AZ-104)</b> PUE / Fundae · 2020</li>
+          <li><b>Seguridad en Redes I (150 h)</b> Cámara de Comercio de Madrid · 2020</li>
+          <li><b>Técnico en Ciberseguridad (150 h)</b> Fundación Altius Francisco de Vitoria · 2018</li>
+          <li><b>Oracle</b> Java SE 8 Programming · Oracle Linux 7 System Administration · Big Data Fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <!-- Nota adicional -->
-                <div class="text-center mt-12 max-w-2xl mx-auto glass rounded-lg p-6">
-                    <h3 class="text-xl font-semibold mb-2">¿Necesitas ayuda para tus ideas?</h3>
-                    <p class="mb-4">Estoy abierto a colaboraciones y sugerencias para hacer realidad tus proyectos.</p>
-                    <a href="mailto:info.sergiooctaviomancebo@gmail.com"
-                        class="inline-block bg-gray-900 text-amber-400 font-bold px-6 py-2 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl pulse">
-                        Contáctame para colaborar <i class="fas fa-envelope ml-2"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
+<section id="contacto" class="contact" aria-labelledby="contacto-title">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Contacto</p>
+      <h2 id="contacto-title">¿Construyes agentes de IA?</h2>
+      <p class="intro">Busco un equipo donde llevar agentes a producción de forma segura. Español nativo e inglés B2 (profesional).</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:sergiooctaviomancebo@gmail.com"><span class="sr-only">Escríbeme a </span>sergiooctaviomancebo@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/sergiooctavio/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        <a class="btn" href="https://github.com/sergio-octavio" target="_blank" rel="noopener">GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </div>
 
+    <form class="form" id="contactForm" action="https://formspree.io/f/xblnyndr" method="POST" novalidate aria-labelledby="form-title">
+      <h3 id="form-title" class="sr-only">Formulario de contacto</h3>
+      <p class="hint">Los campos marcados con <span class="req" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+      <div class="field">
+        <label for="name">Nombre <span class="req" aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+        <p class="hint" id="email-hint">Ejemplo: nombre@empresa.com</p>
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="company">Empresa <span class="hint">(opcional)</span></label>
+        <input id="company" name="company" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="message">Mensaje <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error"></p>
+      </div>
+      <!-- Trampa anti-spam de Formspree: oculta a todo el mundo -->
+      <div class="hp" aria-hidden="true"><label for="_gotcha">No rellenar</label><input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <div><button class="btn primary" type="submit">Enviar mensaje</button></div>
+    </form>
+  </div>
+</section>
 
-        <!-- Sección de contacto - Versión modificada -->
-        <section id="contact" class="py-20">
-            <div class="glass rounded-3xl p-8 md:p-12 shadow-2xl max-w-3xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-8">Contacto</h2>
+</main>
 
-                <!-- Formulario con Formspree -->
-                <form id="contactForm" action="https://formspree.io/f/xblnyndr" method="POST" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="name" class="block font-medium mb-2">Nombre</label>
-                            <input type="text" id="name" name="name" required
-                                class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
-                        </div>
+<footer>© <span id="y">2026</span> Sergio Octavio Mancebo · Las Rozas de Madrid</footer>
 
-                        <div>
-                            <label for="lastname" class="block font-medium mb-2">Apellidos</label>
-                            <input type="text" id="lastname" name="lastname"
-                                class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
-                        </div>
-                        <div>
-                            <label for="email" class="block font-medium mb-2">Email*</label>
-                            <input type="email" id="email" name="email" required
-                                class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
-                            <small id="emailError" class="text-red-500 text-sm hidden">Introduce un correo válido (ej.
-                                ejemplo@dominio.com)</small>
-                        </div>
+<script>
+(function(){
+  document.getElementById('y').textContent = new Date().getFullYear();
 
-                        <div>
-                            <label for="confirmEmail" class="block font-medium mb-2">Confirmar Email*</label>
-                            <input type="email" id="confirmEmail" name="confirmEmail" required
-                                class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
-                            <small id="confirmEmailError" class="text-red-500 text-sm hidden">Los correos no
-                                coinciden</small>
-                        </div>
+  /* ---- Menú móvil: botón de divulgación accesible ---- */
+  var btn = document.querySelector('.menu-btn');
+  var list = document.getElementById('nav-list');
+  function setMenu(open){
+    btn.setAttribute('aria-expanded', String(open));
+    list.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', function(){ setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  list.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true'){ setMenu(false); btn.focus(); }
+  });
 
-                        <div>
-                            <label for="phone" class="block font-medium mb-2">Teléfono*</label>
-                            <input type="tel" id="phone" name="phone" minlength="9" maxlength="9"
-                                oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-                                class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300">
-                            <small id="phoneError" class="text-red-500 text-sm hidden">Debe tener exactamente 9 dígitos
-                                numéricos</small>
-                        </div>
-
-
-                    </div>
-
-                    <div>
-                        <label for="message" class="block font-medium mb-2">Mensaje*</label>
-                        <textarea id="message" name="message" rows="5" required
-                            class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-70 border border-gray-300 text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all duration-300"></textarea>
-                    </div>
-
-                    <!-- Mensaje de estado (oculto inicialmente) -->
-                    <div id="formStatus" class="hidden px-4 py-3 rounded-lg"></div>
-
-                    <button type="submit"
-                        class="w-full bg-gray-900 text-amber-400 font-bold px-6 py-4 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl pulse">
-                        Enviar Mensaje <i class="fas fa-paper-plane ml-2"></i>
-                    </button>
-                </form>
-
-                <div class="mt-8 text-center">
-                    <p class="mb-4">O contáctame directamente:</p>
-                    <a href="mailto:info.sergiooctaviomancebo@gmail.com"
-                        class="inline-block bg-gray-900 text-amber-400 font-bold px-6 py-3 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                        info.sergiooctaviomancebo@gmail.com <i class="fas fa-envelope ml-2"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const emailInput = document.getElementById('email');
-                const confirmEmailInput = document.getElementById('confirmEmail');
-                const phoneInput = document.getElementById('phone');
-
-                const emailError = document.getElementById('emailError');
-                const confirmEmailError = document.getElementById('confirmEmailError');
-                const phoneError = document.getElementById('phoneError');
-
-                // Expresión regular para un email válido
-                const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-                // Validación en tiempo real del correo
-                emailInput.addEventListener('input', () => {
-                    const email = emailInput.value.trim();
-
-                    if (!validateEmail(email)) {
-                        emailInput.classList.add('error');
-                        emailError.classList.remove('hidden');
-                    } else {
-                        emailInput.classList.remove('error');
-                        emailError.classList.add('hidden');
-                    }
-
-                    if (confirmEmailInput.value.trim() !== '') {
-                        checkEmailsMatch();
-                    }
-                });
-
-                // Validación en tiempo real del segundo correo
-                confirmEmailInput.addEventListener('input', () => {
-                    checkEmailsMatch();
-                });
-
-                // Comparar email con confirmEmail
-                function checkEmailsMatch() {
-                    const email = emailInput.value.trim();
-                    const confirm = confirmEmailInput.value.trim();
-
-                    if (email !== confirm || confirm === '') {
-                        confirmEmailInput.classList.add('error');
-                        confirmEmailError.classList.remove('hidden');
-                    } else {
-                        confirmEmailInput.classList.remove('error');
-                        confirmEmailError.classList.add('hidden');
-                    }
-                }
-
-                // Validación en tiempo real del teléfono
-                phoneInput.addEventListener('input', () => {
-                    phoneInput.value = phoneInput.value.replace(/\D/g, ''); // Solo números
-
-                    if (phoneInput.value.length !== 9) {
-                        phoneInput.classList.add('error');
-                        phoneError.classList.remove('hidden');
-                    } else {
-                        phoneInput.classList.remove('error');
-                        phoneError.classList.add('hidden');
-                    }
-                });
-            });
-        </script>
-
-
-
-
-
-        <script>
-            // Manejo del formulario de contacto con Formspree
-            document.getElementById('contactForm').addEventListener('submit', async function (e) {
-                e.preventDefault();
-
-                const form = e.target;
-                const formStatus = document.getElementById('formStatus');
-                const submitButton = form.querySelector('button[type="submit"]');
-
-                // Cambiar estado del botón
-                submitButton.disabled = true;
-                submitButton.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin ml-2"></i>';
-
-                try {
-                    const response = await fetch(form.action, {
-                        method: 'POST',
-                        body: new FormData(form),
-                        headers: {
-                            'Accept': 'application/json'
-                        }
-                    });
-
-                    if (response.ok) {
-                        // Mostrar mensaje de éxito
-                        formStatus.textContent = '¡Mensaje enviado con éxito! Te responderé pronto.';
-                        formStatus.classList.remove('hidden', 'bg-red-100', 'text-red-700');
-                        formStatus.classList.add('bg-green-100', 'text-green-700');
-
-                        // Resetear formulario
-                        form.reset();
-                    } else {
-                        throw new Error('Error en el envío');
-                    }
-                } catch (error) {
-                    // Mostrar mensaje de error
-                    formStatus.textContent = 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.';
-                    formStatus.classList.remove('hidden', 'bg-green-100', 'text-green-700');
-                    formStatus.classList.add('bg-red-100', 'text-red-700');
-                } finally {
-                    // Restaurar botón
-                    submitButton.disabled = false;
-                    submitButton.innerHTML = 'Enviar Mensaje <i class="fas fa-paper-plane ml-2"></i>';
-
-                    // Mostrar mensaje de estado
-                    formStatus.classList.remove('hidden');
-
-                    // Ocultar mensaje después de 5 segundos
-                    setTimeout(() => {
-                        formStatus.classList.add('hidden');
-                    }, 5000);
-                }
-            });
-        </script>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-8 text-center text-gray-900">
-        <p>© <span id="year"></span> Sergio Octavio Mancebo. Todos los derechos reservados.</p>
-    </footer>
-
-    <!-- Botón flotante de WhatsApp con mensaje predeterminado -->
-    <a href="https://wa.me/34681148027?text=Hola%20mi%20nombre%20es%20[TU%20NOMBRE].%20Me%20pongo%20en%20contacto%20contigo%20a%20través%20de%20la%20página%20web%20por%20este%20motivo:"
-        target="_blank"
-        class="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-xl transform transition-all duration-300 hover:scale-110 hover:shadow-2xl z-50">
-        <i class="fab fa-whatsapp text-2xl"></i>
-    </a>
-
-    <!-- Botón Volver Arriba -->
-    <button id="btnVolverArriba"
-        class="fixed bottom-24 right-8 bg-gray-900 text-amber-400 p-4 rounded-full shadow-xl transform transition-all duration-300 hover:scale-110 hover:shadow-2xl z-50 opacity-0">
-        <i class="fas fa-arrow-up text-2xl"></i>
-    </button>
-
-
-    <!-- Scripts -->
-    <script>
-        // Inicializar partículas
-        particlesJS("particles-js", {
-            "particles": {
-                "number": {
-                    "value": 80,
-                    "density": {
-                        "enable": true,
-                        "value_area": 800
-                    }
-                },
-                "color": {
-                    "value": "#ffffff"
-                },
-                "shape": {
-                    "type": "circle",
-                    "stroke": {
-                        "width": 0,
-                        "color": "#000000"
-                    },
-                    "polygon": {
-                        "nb_sides": 5
-                    }
-                },
-                "opacity": {
-                    "value": 0.5,
-                    "random": true,
-                    "anim": {
-                        "enable": true,
-                        "speed": 1,
-                        "opacity_min": 0.1,
-                        "sync": false
-                    }
-                },
-                "size": {
-                    "value": 3,
-                    "random": true,
-                    "anim": {
-                        "enable": true,
-                        "speed": 2,
-                        "size_min": 0.1,
-                        "sync": false
-                    }
-                },
-                "line_linked": {
-                    "enable": true,
-                    "distance": 150,
-                    "color": "#ffffff",
-                    "opacity": 0.4,
-                    "width": 1
-                },
-                "move": {
-                    "enable": true,
-                    "speed": 2,
-                    "direction": "none",
-                    "random": true,
-                    "straight": false,
-                    "out_mode": "out",
-                    "bounce": false,
-                    "attract": {
-                        "enable": true,
-                        "rotateX": 600,
-                        "rotateY": 1200
-                    }
-                }
-            },
-            "interactivity": {
-                "detect_on": "canvas",
-                "events": {
-                    "onhover": {
-                        "enable": true,
-                        "mode": "grab"
-                    },
-                    "onclick": {
-                        "enable": true,
-                        "mode": "push"
-                    },
-                    "resize": true
-                },
-                "modes": {
-                    "grab": {
-                        "distance": 140,
-                        "line_linked": {
-                            "opacity": 1
-                        }
-                    },
-                    "push": {
-                        "particles_nb": 4
-                    }
-                }
-            },
-            "retina_detect": true
+  /* ---- Sección actual en la navegación (aria-current) ---- */
+  var links = Array.prototype.slice.call(list.querySelectorAll('a'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
         });
+      });
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    links.forEach(function(a){ var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  }
 
-        // Cursor personalizado
-        const cursor = document.querySelector('.cursor');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.pageX + 'px';
-            cursor.style.top = e.pageY + 'px';
-        });
+  /* ---- Formulario: validación accesible + envío a Formspree ---- */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  var submit = form.querySelector('button[type="submit"]');
+  var rules = {
+    name:    function(v){ return v.trim() ? '' : 'Escribe tu nombre.'; },
+    email:   function(v){ v = v.trim(); return !v ? 'Escribe tu email.' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'El email no es válido. Ejemplo: nombre@empresa.com'); },
+    message: function(v){ return v.trim().length >= 10 ? '' : 'Escribe un mensaje de al menos 10 caracteres.'; }
+  };
+  function check(id){
+    var el = document.getElementById(id), msg = rules[id](el.value);
+    document.getElementById(id + '-error').textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  Object.keys(rules).forEach(function(id){
+    var el = document.getElementById(id);
+    // Revalida al salir solo si ya estaba marcado como erróneo, para no interrumpir mientras se escribe
+    el.addEventListener('blur', function(){ if (el.hasAttribute('aria-invalid')) check(id); });
+  });
 
-        document.querySelectorAll('a, button, input, .social-btn').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.classList.add('active');
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.classList.remove('active');
-            });
-        });
-
-        // Efecto máquina de escribir
-        const typewriterText = "Ingeniero Software · Entrenador · Apasionado del Emprendimiento";
-        const typewriterElement = document.getElementById('typewriter');
-        let i = 0;
-
-        function typeWriter() {
-            if (i < typewriterText.length) {
-                typewriterElement.innerHTML += typewriterText.charAt(i);
-                i++;
-                setTimeout(typeWriter, Math.random() * 100 + 50);
-            }
-        }
-
-        // Animaciones al hacer scroll
-        const animateOnScroll = () => {
-            const elements = document.querySelectorAll('.glass, .project-card');
-            elements.forEach(el => {
-                const elementPosition = el.getBoundingClientRect().top;
-                const screenPosition = window.innerHeight / 1.3;
-
-                if (elementPosition < screenPosition) {
-                    el.classList.add('animate__animated', 'animate__fadeInUp');
-                }
-            });
-        };
-
-        // Funcionalidad del botón Volver Arriba
-        const btnVolverArriba = document.getElementById('btnVolverArriba');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                btnVolverArriba.style.opacity = '1';
-            } else {
-                btnVolverArriba.style.opacity = '0';
-            }
-        });
-
-        btnVolverArriba.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-
-
-
-
-        // Año actual en el footer
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Inicialización
-        window.addEventListener('load', () => {
-            typeWriter();
-            animateOnScroll();
-        });
-
-        window.addEventListener('scroll', animateOnScroll);
-    </script>
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (submit.getAttribute('aria-disabled') === 'true') return;
+    status.className = 'form-status'; status.textContent = '';
+    var invalid = Object.keys(rules).filter(function(id){ return !check(id); });
+    if (invalid.length){
+      status.className = 'form-status ko';
+      status.textContent = invalid.length === 1 ? 'Hay 1 campo por corregir.' : 'Hay ' + invalid.length + ' campos por corregir.';
+      document.getElementById(invalid[0]).focus();
+      return;
+    }
+    submit.setAttribute('aria-disabled', 'true');
+    submit.textContent = 'Enviando…';
+    try {
+      var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = 'Mensaje enviado. Te responderé lo antes posible.';
+    } catch (err) {
+      status.className = 'form-status ko';
+      status.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a sergiooctaviomancebo@gmail.com.';
+    } finally {
+      submit.removeAttribute('aria-disabled');
+      submit.textContent = 'Enviar mensaje';
+    }
+  });
+})();
+</script>
 </body>
-
 </html>
