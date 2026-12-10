@@ -198,9 +198,10 @@
   .edu li b{display:block;color:var(--navy);font-weight:700;font-size:1.169rem;margin-bottom:2px}
 
   /* ---------- contacto (banda violeta) ---------- */
-  .contact-head{text-align:center;max-width:760px;margin:0 auto}
+  .contact-head{text-align:center;margin:0 auto}
   .contact h2{color:#fff}
-  .contact-links{justify-content:center;gap:14px}
+  .contact-links{justify-content:center;gap:14px;flex-wrap:nowrap}
+  .contact-links .btn{white-space:nowrap;overflow-wrap:normal}
   .contact-links .btn{gap:12px;border-radius:999px;padding:14px 26px}
   .contact-links .btn svg{flex:none;width:20px;height:20px}
   .contact-links .btn.primary:after{content:none}
@@ -259,6 +260,29 @@
   .lightbox img{width:100%;height:100%;max-height:calc(94dvh - 140px);object-fit:contain;background:var(--navy)}
   .lightbox figcaption{padding:14px 20px 18px;font-size:1rem;line-height:1.5;color:var(--lav)}
 
+  /* ---------- descripción ampliada de proyecto ---------- */
+  .more-btn{align-self:flex-start;margin-top:18px;min-height:44px;padding:10px 18px;border:2px solid var(--lav);border-radius:999px;background:transparent;color:#fff;font-family:var(--display);font-size:.8rem;font-weight:800;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+  .more-btn:hover{background:#fff;color:var(--deep)}
+  .more-btn--light{justify-self:start;margin-top:4px;border-color:var(--navy);color:var(--navy)}
+  .more-btn--light:hover{background:var(--navy);color:#fff}
+  .info-dialog{width:min(92vw,820px);max-width:none;max-height:90dvh;margin:auto;padding:0;border:2px solid var(--navy);border-radius:20px;background:var(--white);color:var(--navy);box-shadow:12px 12px 0 var(--violet);overflow:auto;--focus:var(--violet-ink)}
+  .info-dialog::backdrop{background:rgba(6,6,70,.82)}
+  .info-bar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px;background:linear-gradient(var(--white) 70%,rgba(255,255,255,0))}
+  .info-dialog .lb-close{border-color:var(--navy);color:var(--navy)}
+  .info-dialog .lb-close:hover{background:var(--navy);color:#fff}
+  .info-body{padding:0 clamp(22px,5vw,56px) clamp(28px,5vw,48px)}
+  .info-kicker{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.85rem;color:var(--violet-ink);margin-bottom:10px}
+  .info-body h2{margin-bottom:14px}
+  .info-lead{font-size:1.25rem;line-height:1.55;color:var(--navy);margin-bottom:8px}
+  .info-body h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:1.05rem;color:var(--violet-ink);margin:30px 0 12px;padding-top:18px;border-top:2px solid var(--navy)}
+  .info-body p,.info-body li{color:var(--muted);font-size:1.1rem;line-height:1.6}
+  .info-body ul{list-style:none;display:grid;gap:10px}
+  .info-body li{padding-left:22px;position:relative}
+  .info-body li:before{content:"•";content:"•" / "";position:absolute;left:4px;color:var(--violet);font-weight:900}
+  .info-body li b{color:var(--navy)}
+  .info-links{margin-top:30px}
+  .info-links a{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.9rem;text-underline-offset:4px}
+
   /* ---------- aviso de cookies ---------- */
   .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;background:var(--white);color:var(--navy);border:2px solid var(--navy);border-radius:12px;box-shadow:8px 8px 0 var(--violet);padding:22px 24px;--focus:var(--violet-ink)}
   .cookie-banner[hidden]{display:none}
@@ -280,6 +304,7 @@
     .nav-list .nav-cta a{margin:14px 0 0;justify-content:center}
   }
   @media (max-width:980px){
+    .contact-links{flex-wrap:wrap}
     .split,.split.reverse,.card.feature,.edu,.tfg{grid-template-columns:1fr}
     .portrait{max-width:280px;margin:0 auto 18px}
     .tfg img{max-width:340px;margin:0 auto;box-shadow:6px 6px 0 var(--violet)}
@@ -294,7 +319,7 @@
     .values li{grid-template-columns:44px 1fr}
     .form{box-shadow:0 20px 40px -20px rgba(6,6,70,.6),6px 6px 0 var(--navy)}
     .form-grid{grid-template-columns:1fr}
-    .contact-links .btn{width:100%}
+    .contact-links .btn{width:100%;white-space:normal;overflow-wrap:anywhere}
   }
 
   /* movimiento reducido (2.3.3) */
@@ -462,7 +487,8 @@
         <h3 id="p6" class="sticker-dark">Cyclist Connect</h3>
         <p class="sr-only">Trabajo de fin de grado, nota 9 sobre 10.</p>
         <p>App Android nativa para grupos ciclistas: geolocalización en tiempo real, chat, alertas y botón SOS. Presentada en Founders Live Madrid.</p>
-        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">MVVM</li><li class="chip">Firebase</li><li class="chip">Google Maps API</li></ul>
+        <ul class="chips" role="list" aria-label="Tecnologías"><li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">MVVM</li><li class="chip">Firebase</li><li class="chip">Supabase</li><li class="chip">Google Maps API</li></ul>
+        <button class="more-btn" type="button" id="open-cc-info" data-dialog="cc-info" aria-haspopup="dialog" hidden>Leer el proyecto completo<span aria-hidden="true"> +</span></button>
         <div class="links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7421525687498477568/" target="_blank" rel="noopener">Ver la presentación en LinkedIn<span aria-hidden="true"> →</span><span class="sr-only"> de Cyclist Connect (se abre en una pestaña nueva)</span></a></div>
       </article>
 
@@ -531,6 +557,7 @@
         <span class="tfg-title">Defensa del TFG</span>
         <span class="tfg-text"><span lang="en">Cyclist Connect</span>: aplicación móvil para la gestión de grupos ciclistas en ruta. Grado en Ingeniería de Software, Universidad Rey Juan Carlos.</span>
         <span class="tfg-grade">Calificación <b>9/10</b></span>
+        <button class="more-btn more-btn--light" type="button" id="open-cc-info-tfg" data-dialog="cc-info" aria-haspopup="dialog" hidden>Leer el proyecto completo<span aria-hidden="true"> +</span></button>
       </figcaption>
     </figure>
     <div class="edu">
@@ -605,6 +632,42 @@
 
 </main>
 
+<dialog class="info-dialog" id="cc-info" aria-labelledby="cc-info-title">
+  <div class="info-bar"><button class="lb-close" type="button" data-close>Cerrar</button></div>
+  <div class="info-body">
+    <p class="info-kicker">Proyecto · TFG 9/10 · Universidad Rey Juan Carlos</p>
+    <h2 id="cc-info-title"><span lang="en">Cyclist Connect</span></h2>
+    <p class="info-lead">Aplicación móvil para ciclistas que combina red social, mensajería privada y ubicación compartida en tiempo real para rutas y salidas en grupo.</p>
+
+    <h3>Propósito</h3>
+    <p>Su misión es facilitar la conexión entre ciclistas, organizar salidas en grupo de forma eficiente y dar herramientas de seguridad como el seguimiento en tiempo real, todo bajo un control estricto de la privacidad.</p>
+
+    <h3>Usuarios y actores</h3>
+    <ul>
+      <li><b>Ciclista.</b> Registro, gestión del perfil, control de seguidores, ubicación compartida y chat privado.</li>
+      <li><b>Administrador.</b> Panel de control para gestionar usuarios, moderar contenido y ver métricas.</li>
+      <li><b>Sistema de notificaciones.</b> Servicio automático que escucha los cambios en Firestore y envía alertas con Firebase Cloud Messaging.</li>
+    </ul>
+
+    <h3>Flujos principales</h3>
+    <ul>
+      <li><b>Autenticación.</b> Inicio de sesión seguro con Firebase Auth, gestión de sesiones y redirección según el estado del usuario.</li>
+      <li><b>Social y privacidad.</b> Solicitudes de seguimiento con estados (pendiente, aceptada). El chat y la ubicación solo se activan con aprobación mutua.</li>
+      <li><b>Mensajería.</b> Chats en tiempo real con soporte sin conexión, marcas de tiempo y notificaciones push en segundo plano.</li>
+      <li><b>Seguimiento en vivo.</b> Ubicación compartida de forma granular: cada ciclista decide cuándo y con quién comparte su posición exacta.</li>
+    </ul>
+
+    <h3>Stack tecnológico</h3>
+    <ul>
+      <li><b>Android.</b> Kotlin y Jetpack Compose con arquitectura MVVM.</li>
+      <li><b>Backend.</b> Supabase (PostgreSQL, Auth y Realtime), Firebase Database y Firebase Auth.</li>
+      <li><b>Mapas.</b> Google Maps SDK.</li>
+    </ul>
+
+    <p class="info-links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7421525687498477568/" target="_blank" rel="noopener">Ver la presentación en LinkedIn<span aria-hidden="true"> →</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+  </div>
+</dialog>
+
 <dialog class="lightbox" id="lightbox" aria-labelledby="lb-caption">
   <figure>
     <div class="lb-bar"><button class="lb-close" type="button">Cerrar</button></div>
@@ -674,6 +737,20 @@
 })();
 </script>
 <script>
+/* ---- Descripción ampliada de proyectos ---- */
+(function(){
+  var opener = null;
+  document.querySelectorAll('dialog.info-dialog').forEach(function(dlg){
+    if (typeof dlg.showModal !== 'function') return;
+    dlg.querySelector('[data-close]').addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function(){ if (opener) opener.focus(); });
+    document.querySelectorAll('[data-dialog="' + dlg.id + '"]').forEach(function(btn){
+      btn.hidden = false;
+      btn.addEventListener('click', function(){ opener = btn; dlg.showModal(); });
+    });
+  });
+})();
 /* ---- Ampliar capturas de proyectos ---- */
 (function(){
   var dlg = document.getElementById('lightbox');
