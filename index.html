@@ -164,32 +164,38 @@
   .other a{color:#fff;font-weight:700;text-underline-offset:4px}
 
   /* ---------- trayectoria ---------- */
-  /* Grafo tipo git: una rama (carril) por empresa. Carril 0 = formación (línea principal),
-     1 = Tinsa / ING (no coinciden en el tiempo), 2 = NTT DATA, 3 = Octavio Bikes.
+  /* Grafo tipo git: una rama (carril) por empresa o etapa. Carril 0 = línea principal,
+     1 = Tinsa / ING (no coinciden en el tiempo), 2 = NTT DATA, 3 = Octavio Bikes, 4 = URJC (2018 – 2026, en paralelo).
      Cada rama sale de la principal (fork) y, si terminó, vuelve a ella (merge). */
   .main{--n:0;--c:var(--navy)}
   .tinsa{--n:1;--c:#64748b}
   .ing{--n:1;--c:#e8590c}
   .ntt{--n:2;--c:#0b6bcb}
   .ob{--n:3;--c:var(--violet)}
+  .urjc{--n:4;--c:#0f8a5f}
+  .g .at0{--n:0}
   .legend{display:flex;flex-wrap:wrap;gap:10px 12px;margin:6px 0 44px}
   .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);text-transform:uppercase;font-size:0.756rem;font-weight:800;line-height:1;padding:6px 12px 6px 10px;border-radius:4rem;color:var(--navy);background:color-mix(in srgb,var(--c) 12%,#fff);border:1.5px solid var(--c)}
   .tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
   .timeline{--g:30px;--w:4px;position:relative;max-width:62rem}
-  .tl{position:relative;padding:0 0 52px calc(10px + var(--g) * 3 + 40px)}
+  .tl{position:relative;padding:0 0 52px calc(10px + var(--g) * 4 + 40px)}
   .tl:last-child{padding-bottom:0}
-  .tl .g{position:absolute;inset:0 auto 0 0;width:calc(var(--g) * 3 + 24px);pointer-events:none}
+  .tl .g{position:absolute;inset:0 auto 0 0;width:calc(var(--g) * 4 + 24px);pointer-events:none}
   .g i{position:absolute;--x:calc(10px + var(--g) * var(--n))}
-  .g .v,.g .vt,.g .vb{left:calc(var(--x) - var(--w) / 2);width:var(--w);background:var(--c);border-radius:var(--w)}
+  .g .v,.g .vt,.g .vb,.g .vd{left:calc(var(--x) - var(--w) / 2);width:var(--w);background:var(--c);border-radius:var(--w)}
   .g .v{top:0;bottom:0}
   .g .vt{top:0;height:12px}
   .g .vb{top:0;height:52px}
+  .g .vd{top:40px;bottom:0}
+  /* las ramas activas se dibujan por encima de las curvas, con un hueco blanco donde se cruzan */
+  .g .v:not(.main){z-index:2;box-shadow:4px 0 0 #fff,-4px 0 0 #fff}
   .tl:first-child .g .v,.tl:first-child .g .vt{top:-14px;-webkit-mask:linear-gradient(transparent,#000 22px);mask:linear-gradient(transparent,#000 22px)}
-  .g .dot{z-index:2;left:calc(var(--x) - 11px);top:1px;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+  .g .dot{z-index:3;left:calc(var(--x) - 11px);top:1px;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
   .g .dot.main{background:#fff;border-color:#fff;box-shadow:0 0 0 3px var(--navy),inset 0 0 0 3px #fff}
-  .g .fork,.g .merge{z-index:1;left:calc(10px - var(--w) / 2);width:calc(var(--g) * var(--n) + var(--w));height:40px;border:0 solid var(--c)}
+  .g .fork,.g .merge,.g .mc{z-index:1;left:calc(10px - var(--w) / 2);width:calc(var(--g) * var(--n) + var(--w));height:40px;border:0 solid var(--c)}
   .g .fork{top:12px;border-right-width:var(--w);border-bottom-width:var(--w);border-bottom-right-radius:24px}
   .g .merge{top:-28px;border-right-width:var(--w);border-top-width:var(--w);border-top-right-radius:24px}
+  .g .mc{top:12px;border-right-width:var(--w);border-top-width:var(--w);border-top-right-radius:24px}
   .when{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:0.894rem;font-weight:800;color:var(--muted)}
   .tl h3{font-size:1.444rem;font-weight:700;letter-spacing:-.4px;margin:4px 0 6px}
   .tl p{color:var(--muted);font-size:1.169rem;line-height:1.55}
@@ -341,8 +347,8 @@
     .hero{background:linear-gradient(to bottom,var(--violet) 0,var(--violet) 96px,var(--white) 96px);padding-top:32px}
     .cards,.stack,.stats,.footer .cols{grid-template-columns:1fr}
     .values li{grid-template-columns:44px 1fr}
-    .timeline{--g:20px}
-    .tl{padding-left:calc(10px + var(--g) * 3 + 26px)}
+    .timeline{--g:16px}
+    .tl{padding-left:calc(10px + var(--g) * 4 + 24px)}
     .form{box-shadow:0 20px 40px -20px rgba(6,6,70,.6),6px 6px 0 var(--navy)}
     .form-grid{grid-template-columns:1fr}
     .contact-links .btn{width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -539,20 +545,21 @@
     <span class="eyebrow">Trayectoria</span>
     <h2 id="trayectoria-title">El camino hasta aquí</h2>
     <!-- Leyenda y grafo solo visuales: cada hito lleva su rama en texto para lectores de pantalla -->
-    <div class="legend" aria-hidden="true"><span class="tag main">Formación</span><span class="tag tinsa">Tinsa</span><span class="tag ob">Octavio Bikes</span><span class="tag ing">ING</span><span class="tag ntt">NTT DATA</span></div>
+    <div class="legend" aria-hidden="true"><span class="tag urjc">URJC</span><span class="tag tinsa">Tinsa</span><span class="tag ob">Octavio Bikes</span><span class="tag ing">ING</span><span class="tag ntt">NTT DATA</span></div>
     <ol class="timeline">
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="vt ntt"></i><i class="fork ntt"></i><i class="dot ntt"></i></span><p class="when"><span class="tag ntt">NTT DATA</span>02/2026 – hoy</p><h3>Ingeniero de Software · NTT DATA</h3>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ntt"></i><i class="v ob"></i><i class="mc urjc"></i><i class="vd urjc"></i><i class="dot urjc at0"></i></span><p class="when"><span class="tag urjc">URJC</span>05/2026</p><h3>Fin del Grado en Ingeniería de Software</h3><p>Defensa del TFG Cyclist Connect, calificación 9 sobre 10. La rama de la carrera se une a la línea principal.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="v urjc"></i><i class="vt ntt"></i><i class="fork ntt"></i><i class="dot ntt"></i></span><p class="when"><span class="tag ntt">NTT DATA</span>02/2026 – hoy</p><h3>Ingeniero de Software · NTT DATA</h3>
         <ol class="sub ntt" aria-label="Proyectos en NTT DATA">
           <li><p class="when">2026 – hoy</p><h4>Backend de microservicios · segundo cliente</h4><p>Microservicios con Java 25 y Spring Boot, mensajería con Kafka, despliegue en AWS con Docker y Docker Compose, y observabilidad con Grafana.</p></li>
           <li><p class="when">02/2026 – 2026</p><h4>Mensajería financiera · Banco Sabadell</h4><p>Responsable del proyecto IPLA, migrando de Swift legacy a IBM Sterling B2B Integrator. Flujos SWIFT MT/MX, Java/BPML, pruebas SIT/UAT y despliegue con paralelo y rollback.</p></li>
         </ol>
       </li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2025 – hoy</p><h3>Agentes de IA en producción</h3><p>Agentes con MCP, n8n y Hermes Agent conectados a Supabase y WhatsApp Business; modelos locales con Ollama y vLLM.</p></li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="merge ing"></i><i class="fork ing"></i><i class="dot ing"></i></span><p class="when"><span class="tag ing">ING</span>10/2024 – 05/2025</p><h3>Ingeniero de Software · ING Bank España</h3><p>Microservicios Java y Spring Boot sobre Azure, APIs REST, Kafka, Docker, Kubernetes, CI/CD y Grafana.</p></li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2023 – 2024</p><h3>IA generativa y RAG</h3><p>ChatGPT/OpenAI y Claude en atención al cliente y presupuestos; RAG con LangChain; IA de imagen para marketing.</p></li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2021 – hoy</p><h3>CRM propio con IA</h3><p>App Java de clientes, reparaciones e inventario, construida con Copilot, ChatGPT, Claude y Gemini. Hoy genera informes, presupuestos y mensajes con la API de Gemini.</p></li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="vt ob"></i><i class="fork ob"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>05/2020 – hoy</p><h3>Fundo Octavio Bikes</h3><p>Mecánico, y a la vez web, SEO, Google Maps, Google Ads y redes para captar clientes en 50 km. La tecnología del taller es mía desde el primer día.</p></li>
-      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="dot main"></i></span><p class="when"><span class="tag main">Formación</span>2018 – 2026</p><h3>Grado en Ingeniería de Software · URJC</h3><p>TFG Cyclist Connect, calificación 9 sobre 10.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="v urjc"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2025 – hoy</p><h3>Agentes de IA en producción</h3><p>Agentes con MCP, n8n y Hermes Agent conectados a Supabase y WhatsApp Business; modelos locales con Ollama y vLLM.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="v urjc"></i><i class="merge ing"></i><i class="fork ing"></i><i class="dot ing"></i></span><p class="when"><span class="tag ing">ING</span>10/2024 – 05/2025</p><h3>Ingeniero de Software · ING Bank España</h3><p>Microservicios Java y Spring Boot sobre Azure, APIs REST, Kafka, Docker, Kubernetes, CI/CD y Grafana.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="v urjc"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2023 – 2024</p><h3>IA generativa y RAG</h3><p>ChatGPT/OpenAI y Claude en atención al cliente y presupuestos; RAG con LangChain; IA de imagen para marketing.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v ob"></i><i class="v urjc"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>2021 – hoy</p><h3>CRM propio con IA</h3><p>App Java de clientes, reparaciones e inventario, construida con Copilot, ChatGPT, Claude y Gemini. Hoy genera informes, presupuestos y mensajes con la API de Gemini.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="v urjc"></i><i class="vt ob"></i><i class="fork ob"></i><i class="dot ob"></i></span><p class="when"><span class="tag ob">Octavio Bikes</span>05/2020 – hoy</p><h3>Fundo Octavio Bikes</h3><p>Mecánico, y a la vez web, SEO, Google Maps, Google Ads y redes para captar clientes en 50 km. La tecnología del taller es mía desde el primer día.</p></li>
+      <li class="tl"><span class="g" aria-hidden="true"><i class="v main"></i><i class="vt urjc"></i><i class="fork urjc"></i><i class="dot urjc"></i></span><p class="when"><span class="tag urjc">URJC</span>2018 – 2026</p><h3>Grado en Ingeniería de Software · URJC</h3><p>Empiezo la carrera, que curso en paralelo con el trabajo y, desde 2020, con Octavio Bikes.</p></li>
       <li class="tl"><span class="g" aria-hidden="true"><i class="vb main"></i><i class="merge tinsa"></i><i class="fork tinsa"></i><i class="dot tinsa"></i></span><p class="when"><span class="tag tinsa">Tinsa</span>09/2015 – 07/2016</p><h3>Técnico de Sistemas y Redes · Tinsa</h3><p>Soporte e infraestructura para toda España, redes y telefonía Cisco, administración de sistemas y seguridad.</p></li>
     </ol>
   </div>
